@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Хурма» — таблички на столы</title>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Marck+Script&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--wood:#120c09;--gold:#c8a96a;--gold2:#e3c98f;--hurma:#e07a2e;--cream:#f2e8d8;--mut:#b5a48f}
+*{box-sizing:border-box}
+body{margin:0;background:#0c0806;color:var(--cream);font:15px/1.5 Manrope,system-ui,sans-serif}
+.bar{max-width:900px;margin:auto;padding:22px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar h1{font:400 28px Forum,serif;margin:0}
+.bar p{margin:4px 0 0;color:var(--mut)}
+.bar label{display:flex;gap:8px;align-items:center;color:var(--mut)}
+.bar input{width:70px;min-height:44px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--cream);font:700 16px Manrope;text-align:center}
+.bar button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:var(--wood);font:800 15px Manrope;cursor:pointer}
+.grid{max-width:900px;margin:auto;padding:0 18px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:radial-gradient(80% 50% at 50% 0,rgba(240,160,80,.18),transparent 70%),#1a110c;border:1.5px solid var(--gold);border-radius:20px;padding:22px 20px 18px;text-align:center;break-inside:avoid;position:relative}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,169,106,.3);border-radius:15px;pointer-events:none}
+.logo{font:42px/1 'Marck Script',cursive;color:var(--gold2)}
+.sub{font:12px Manrope;letter-spacing:.3em;color:var(--mut);margin:4px 0 14px}
+.qrbox{background:#f6efe2;border-radius:14px;padding:12px;display:inline-block}
+.qrbox img,.qrbox canvas{display:block;width:150px;height:150px}
+.call{font:400 22px Forum,serif;margin:14px 0 4px}
+.steps{color:var(--mut);font-size:13px;margin:0}
+.num{margin-top:14px;display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:4px 16px;font:400 20px Forum,serif;color:var(--gold2)}
+.made{text-align:center;color:#6d5d4c;font-size:12px;padding-bottom:30px}
+.made a{color:inherit}
+@media print{body{background:#fff}.bar,.made{display:none}.grid{padding:0;gap:8mm}.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div class="bar">
+ <div><h1>Таблички на столы</h1><p>Гость наводит камеру → открывается меню, номер стола уже подставлен.</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><label>Столов <input id="n" type="number" min="1" max="60" value="6"></label><button onclick="print()">Распечатать</button></div>
+</div>
+<div class="grid" id="g"></div>
+<div class="made">Made by <a href="https://t.me/antracit_develoopment">ANTRACIT</a></div>
+<script>
+const base=location.href.replace(/stol\.html.*$/,'');
+function draw(){
+ const n=Math.max(1,Math.min(60,+document.getElementById('n').value||1)),g=document.getElementById('g');g.innerHTML='';
+ for(let i=1;i<=n;i++){
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="logo">Хурма</div><div class="sub">РЕСТОРАН</div><div class="qrbox"></div><div class="call">Меню и заказ здесь</div><p class="steps">Наведите камеру · выберите блюда · отправьте — официант уже несёт</p><div class="num">Стол ${i}</div>`;
+  g.appendChild(c);
+  if(window.QRCode) new QRCode(c.querySelector('.qrbox'),{text:base+'?stol='+i,width:300,height:300,colorDark:'#120c09',colorLight:'#f6efe2',correctLevel:QRCode.CorrectLevel.M});
+ }
+}
+document.getElementById('n').addEventListener('input',draw);draw();
+</script>
+</body></html>
